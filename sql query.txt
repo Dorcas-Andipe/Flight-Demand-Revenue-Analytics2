@@ -1,0 +1,48 @@
+--First, explore and check the database
+-- List the tables in the database
+
+SELECT *
+FROM flight_demand
+LIMIT 10;
+
+--Q1. Which airlines have the hughest flight-record volume and total booked seats? 
+SELECT
+    airline,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats,
+    ROUND(AVG(booked_seats), 2) AS avg_booked_seats_per_record
+FROM flight_demand
+GROUP BY airline
+ORDER BY total_booked_seats DESC;
+--Q2. Which origin-to-destination routes have the highest booked-seat demand?
+SELECT
+    route_origin,
+    route_destination,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats,
+    ROUND(AVG(route_popularity_score), 2) AS avg_route_popularity
+FROM flight_demand
+GROUP BY route_origin, route_destination
+ORDER BY total_booked_seats DESC
+LIMIT 15;
+--Q3 Which months and seasons have the highest flight activity and booked-seat demand?
+-- Demand by month number
+ -- Demand by season
+
+SELECT
+    month,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats,
+    ROUND(AVG(ticket_price), 2) AS average_ticket_price
+FROM flight_demand
+GROUP BY month
+ORDER BY total_booked_seats DESC;
+
+-- Demand by season
+SELECT
+    season,
+    COUNT(*) AS flight_records,
+    SUM(booked_seats) AS total_booked_seats
+FROM flight_demand
+GROUP BY season
+ORDER BY total_booked_seats DESC;q21`
